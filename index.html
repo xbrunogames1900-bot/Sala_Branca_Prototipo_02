@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala Branca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sala-branca-theme">
+
+    <div id="game-container">
+        
+        <!-- 1. TELA INICIAL (Minimalista e Branca) -->
+        <div id="splash-screen" class="screen">
+            <h1 class="splash-title">SALA BRANCA</h1>
+            <span class="splash-hint">[Clica em qualquer tecla ou na tela para continuar]</span>
+        </div>
+
+        <!-- 2. MENU PRINCIPAL -->
+        <div id="main-menu" class="screen hidden">
+            <h1 class="menu-title">SALA BRANCA</h1>
+            <div class="menu-options">
+                <button id="btn-new-game">New Game</button>
+                <button id="btn-continue">Continuar Game</button>
+                <button id="btn-settings">Definições</button>
+            </div>
+        </div>
+
+        <!-- 3. PAINEL DE DEFINIÇÕES -->
+        <div id="settings-menu" class="screen hidden">
+            <h2>DEFINIÇÕES</h2>
+            
+            <div class="settings-section">
+                <h3>🔊 SOM</h3>
+                <label>Volume Geral: <span id="val-volume">100</span>%</label>
+                <input type="range" id="range-volume" min="0" max="100" value="100">
+                
+                <label>
+                    <input type="checkbox" id="check-sfx" checked> Efeitos Sonoros (Passos, Falas, Interações)
+                </label>
+            </div>
+
+            <div class="settings-section">
+                <h3>👁️ VISÃO</h3>
+                <label>Modo de Visão:</label>
+                <select id="select-vision">
+                    <option value="diurno">Modo Diurno</option>
+                    <option value="noturno">Modo Noturno</option>
+                </select>
+
+                <label>Claridade: <span id="val-brightness">100</span>%</label>
+                <input type="range" id="range-brightness" min="0" max="100" value="100">
+            </div>
+
+            <div class="settings-section">
+                <h3>🎮 CONTROLOS</h3>
+                <label>Sensibilidade do Rato: <span id="val-mouse">50</span>%</label>
+                <input type="range" id="range-mouse" min="0" max="100" value="50">
+
+                <label>Botão de Interação:</label>
+                <select id="select-interact">
+                    <option value="E">Tecla E</option>
+                    <option value="MOUSE">Botão do Rato</option>
+                </select>
+
+                <label>Movimento:</label>
+                <select id="select-movement">
+                    <option value="WASD">WASD</option>
+                    <option value="ARROWS">Setas</option>
+                </select>
+            </div>
+
+            <button id="btn-back-menu" class="back-btn">Voltar ao Menu</button>
+        </div>
+
+        <!-- 4. ECRÃ DE JOGO REAL -->
+        <div id="game-screen" class="screen hidden">
+            <div id="world">
+                <!-- Chão Parte 1 -->
+                <div class="floor-part" style="position: absolute; bottom: 0; left: 0px; width: 650px; height: 120px; background-color: #000000;"></div>
+                <!-- Buraco (fica vazio entre 650 e 720) -->
+                <!-- Chão Parte 2 -->
+                <div class="floor-part" style="position: absolute; bottom: 0; left: 720px; width: 2280px; height: 120px; background-color: #000000;"></div>
+                
+                <!-- O Marco -->
+                <div id="player" class="sprite"></div>
+            </div>
+        </div>
+
+    </div> <!-- Fim do game-container -->
+
+    <!-- Script Principal como Módulo (Nota: se o main.js estiver numa pasta js/main.js, ajusta o caminho para js/main.js se necessário) -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
